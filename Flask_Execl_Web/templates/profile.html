@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}个人资料 - 用户管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title text-center mb-4">个人资料</h2>
+        
+        <div class="text-center mb-4">
+            {% if avatar %}
+                <img src="{{ url_for('static', filename='uploads/' + avatar) }}" class="avatar" alt="用户头像">
+            {% else %}
+                <div class="avatar bg-light d-flex align-items-center justify-content-center mx-auto">
+                    <span class="text-muted">暂无头像</span>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input type="text" class="form-control" value="{{ username }}" readonly>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="avatar" class="form-label">更新头像</label>
+                <input type="file" class="form-control" id="avatar" name="avatar" accept="image/*">
+                <div class="form-text">支持 PNG, JPG, JPEG, GIF 格式</div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="new_password" class="form-label">新密码</label>
+                <input type="password" class="form-control" id="new_password" name="new_password" placeholder="留空则不修改">
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100">更新资料</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

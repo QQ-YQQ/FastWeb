@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}注册 - 用户管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title text-center mb-4">用户注册</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">用户名</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">注册</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="{{ url_for('login') }}">已有账号？立即登录</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
